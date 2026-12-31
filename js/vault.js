@@ -138,9 +138,7 @@
     updateLockedEnvelopes();
 
     if (!status.isUnlocked) {
-      if (lockedView) lockedView.hidden = false;
-      if (unlockGate) unlockGate.hidden = true;
-      if (booklet) booklet.hidden = true;
+      enforceLock();
       return;
     }
 
@@ -155,18 +153,38 @@
 
     const alreadyOpened = global.ARCHIVE_STORAGE.isMidnightBookletOpened();
     if (alreadyOpened) {
-      if (unlockGate) unlockGate.hidden = true;
-      if (booklet) booklet.hidden = false;
+      if (unlockGate) { unlockGate.hidden = true; unlockGate.style.display = 'none'; }
+      if (booklet) { booklet.hidden = false; booklet.style.display = ''; }
       renderKeepsakeBooklet();
     } else {
-      if (unlockGate) unlockGate.hidden = false;
-      if (booklet) booklet.hidden = true;
+      if (unlockGate) { unlockGate.hidden = false; unlockGate.style.display = ''; }
+      if (booklet) { booklet.hidden = true; booklet.style.display = 'none'; }
+    }
+  }
+
+  // HARD LOCK ENFORCER: before real midnight, nothing revealing may exist or be visible.
+  function enforceLock() {
+    if (global.ARCHIVE_COUNTDOWN.getStatus().isUnlocked) return;
+    const lockedView = document.getElementById('vault-locked-view');
+    const unlockGate = document.getElementById('midnight-unlock-gate');
+    const booklet = document.getElementById('keepsake-booklet');
+    const pairs = document.getElementById('reveal-pairs');
+    const clauses = document.getElementById('amendment-clauses');
+    const banner = document.getElementById('midnight-live-banner');
+    if (lockedView) { lockedView.hidden = false; lockedView.style.display = ''; }
+    if (unlockGate) { unlockGate.hidden = true; unlockGate.style.display = 'none'; }
+    if (booklet) { booklet.hidden = true; booklet.style.display = 'none'; }
+    if (pairs && pairs.innerHTML) pairs.innerHTML = '';
+    if (clauses && clauses.innerHTML) clauses.innerHTML = '';
+    if (banner) banner.classList.remove('show');
+    if (global.ARCHIVE_STORAGE.isMidnightBookletOpened()) {
+      global.ARCHIVE_STORAGE.setMidnightBookletOpened(false);
     }
   }
 
   function openBookletCeremony() {
     const status = global.ARCHIVE_COUNTDOWN.getStatus();
-    if (!status.isUnlocked) return;
+    if (!status.isUnlocked) { enforceLock(); return; }
 
     global.ARCHIVE_STORAGE.setMidnightBookletOpened(true);
     if (global.ARCHIVE_AUDIO) {
@@ -336,6 +354,10 @@
     });
 
     refresh();
+    enforceLock();
+    // Re-enforce on every scroll and every half second until real midnight.
+    window.addEventListener('scroll', enforceLock, { passive: true });
+    setInterval(enforceLock, 500);
   }
 
   global.ARCHIVE_VAULT = {
