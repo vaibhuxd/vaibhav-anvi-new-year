@@ -1,9 +1,6 @@
 /* ==========================================================================
    New Year's Midnight Countdown Engine & Soft Rose-Gold Celebration Canvas
-   Automatically counts down to the upcoming local Jan 1, 00:00:00.
-   Supports Jan 1-7 celebration window + hidden URL preview params for testing:
-     ?countdown=5         (live 5-second countdown to midnight)
-     ?simulateMidnight=1  (immediately at midnight reveal state)
+   HARD-LOCKED to 01.01.2027 00:00:00 IST. No URL overrides; server-clock verified.
    ========================================================================== */
 
 (function (global) {
@@ -18,43 +15,45 @@
     return String(Math.max(0, Math.floor(n))).padStart(2, '0');
   }
 
+  // HARD LOCK: fixed absolute moment — 1 Jan 2027, 00:00:00 IST (UTC+05:30).
+  // No URL overrides. Time is checked against GitHub's server clock, not just the device clock.
+  const UNLOCK_AT_MS = Date.parse('2027-01-01T00:00:00+05:30');
+  let serverOffsetMs = 0;
+
+  function trustedNow() {
+    return Date.now() + serverOffsetMs;
+  }
+
+  function syncServerTime() {
+    const t0 = Date.now();
+    return fetch(window.location.pathname + '?t=' + t0, { method: 'HEAD', cache: 'no-store' })
+      .then((res) => {
+        const dateHeader = res.headers.get('Date');
+        if (!dateHeader) return;
+        const serverMs = Date.parse(dateHeader);
+        if (Number.isNaN(serverMs)) return;
+        const t1 = Date.now();
+        serverOffsetMs = serverMs + (t1 - t0) / 2 - t1;
+        // If the device clock was ahead and we thought it was unlocked, re-lock.
+        if (isUnlocked && trustedNow() < UNLOCK_AT_MS) {
+          window.location.reload();
+        }
+      })
+      .catch(() => {});
+  }
+
   function computeInitialTarget() {
-    const params = new URLSearchParams(window.location.search);
-    const now = new Date();
+    newYearNumber = 2027;
+    targetTime = new Date(UNLOCK_AT_MS);
+    isUnlocked = trustedNow() >= UNLOCK_AT_MS;
+  }
 
-    // Preview hook 1: ?simulateMidnight=1
-    if (params.get('simulateMidnight') === '1') {
-      newYearNumber = now.getMonth() === 0 ? now.getFullYear() : now.getFullYear() + 1;
-      targetTime = new Date(now.getTime() - 1000);
-      isUnlocked = true;
-      return;
-    }
-
-    // Preview hook 2: ?countdown=N (watch the final N seconds strike midnight live!)
-    const cdSec = parseInt(params.get('countdown') || '', 10);
-    if (!Number.isNaN(cdSec) && cdSec > 0 && cdSec <= 300) {
-      newYearNumber = now.getMonth() === 0 ? now.getFullYear() : now.getFullYear() + 1;
-      targetTime = new Date(now.getTime() + cdSec * 1000);
-      isUnlocked = false;
-      return;
-    }
-
-    // Real clock logic: if already Jan 1 - Jan 7, New Year midnight has arrived!
-    if (now.getMonth() === 0 && now.getDate() <= 7) {
-      newYearNumber = now.getFullYear();
-      targetTime = new Date(now.getFullYear(), 0, 1, 0, 0, 0, 0);
-      isUnlocked = true;
-      return;
-    }
-
-    // Otherwise count down to upcoming Jan 1, 00:00:00 local time
-    newYearNumber = now.getFullYear() + 1;
-    targetTime = new Date(newYearNumber, 0, 1, 0, 0, 0, 0);
-    isUnlocked = now.getTime() >= targetTime.getTime();
+  function isReallyMidnight() {
+    return trustedNow() >= UNLOCK_AT_MS;
   }
 
   function updateDisplays() {
-    const now = Date.now();
+    const now = trustedNow();
     const diff = Math.max(0, targetTime.getTime() - now);
 
     const days = Math.floor(diff / 86400000);
@@ -87,7 +86,7 @@
       ? `${days}D ${pad(hours)}:${pad(mins)}:${pad(secs)}`
       : `${pad(hours)}:${pad(mins)}:${pad(secs)}`;
 
-    if (diff === 0) {
+    if (diff === 0 && isReallyMidnight()) {
       if (cdTargetLabel) cdTargetLabel.textContent = `HAPPY NEW YEAR ${newYearNumber}`;
       if (gatePill) gatePill.innerHTML = `HAPPY NEW YEAR <strong>${newYearNumber} ♥</strong>`;
       if (statusDot) {
@@ -202,6 +201,8 @@
 
   function init() {
     computeInitialTarget();
+    syncServerTime();
+    setInterval(syncServerTime, 60000);
     updateDisplays();
     if (tickInterval) clearInterval(tickInterval);
     tickInterval = setInterval(updateDisplays, 500);
@@ -214,7 +215,7 @@
 
   function getStatus() {
     return {
-      isUnlocked,
+      isUnlocked: isUnlocked && isReallyMidnight(),
       newYearNumber,
       targetTime
     };

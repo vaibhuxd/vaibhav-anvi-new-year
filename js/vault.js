@@ -63,8 +63,8 @@
     const status = global.ARCHIVE_COUNTDOWN.getStatus();
     if (!status.isUnlocked) return;
 
-    const vAnswers = global.ARCHIVE_STORAGE.unlockAnswersAtMidnight('vaibhav', true) || {};
-    const aAnswers = global.ARCHIVE_STORAGE.unlockAnswersAtMidnight('anvi', true) || {};
+    const vAnswers = global.ARCHIVE_STORAGE.unlockAnswersAtMidnight('vaibhav', global.ARCHIVE_COUNTDOWN.getStatus().isUnlocked) || {};
+    const aAnswers = global.ARCHIVE_STORAGE.unlockAnswersAtMidnight('anvi', global.ARCHIVE_COUNTDOWN.getStatus().isUnlocked) || {};
 
     const pairsContainer = document.getElementById('reveal-pairs');
     const clausesList = document.getElementById('amendment-clauses');
@@ -184,8 +184,8 @@
   function downloadKeepsakeText() {
     const status = global.ARCHIVE_COUNTDOWN.getStatus();
     if (!status.isUnlocked) return;
-    const vAnswers = global.ARCHIVE_STORAGE.unlockAnswersAtMidnight('vaibhav', true) || {};
-    const aAnswers = global.ARCHIVE_STORAGE.unlockAnswersAtMidnight('anvi', true) || {};
+    const vAnswers = global.ARCHIVE_STORAGE.unlockAnswersAtMidnight('vaibhav', global.ARCHIVE_COUNTDOWN.getStatus().isUnlocked) || {};
+    const aAnswers = global.ARCHIVE_STORAGE.unlockAnswersAtMidnight('anvi', global.ARCHIVE_COUNTDOWN.getStatus().isUnlocked) || {};
     const topics = global.ARCHIVE_DATA.PAIR_TOPICS;
     const vPrompts = global.ARCHIVE_DATA.PROMPTS.vaibhav;
     const aPrompts = global.ARCHIVE_DATA.PROMPTS.anvi;
