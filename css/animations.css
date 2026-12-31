@@ -1,0 +1,132 @@
+/* ==========================================================================
+   The Anvilicious Archive 02 — Animations (matching iloveanvi.netlify.app)
+   ========================================================================== */
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.16);
+  }
+}
+
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) rotate(var(--r, 0deg));
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes float-soft {
+  0%, 100% {
+    transform: translateY(0) rotate(var(--tilt, -6deg));
+  }
+  50% {
+    transform: translateY(-6px) rotate(calc(var(--tilt, -6deg) + 1.5deg));
+  }
+}
+
+@keyframes seal-stamp {
+  0% {
+    transform: scale(1.45) rotate(-14deg);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(0.92) rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes seal-wiggle {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(-10deg) scale(1.06); }
+  40% { transform: rotate(10deg) scale(1.06); }
+  60% { transform: rotate(-6deg) scale(1.03); }
+  80% { transform: rotate(5deg) scale(1.02); }
+}
+
+@keyframes card-flip-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) rotate(-0.8deg) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-0.4deg) scale(1);
+  }
+}
+
+@keyframes shimmer-glow {
+  0%, 100% {
+    box-shadow: 0 3px 0 #77373d, 0 8px 20px rgba(167, 76, 81, 0.45), 0 0 0 0 rgba(233, 152, 161, 0.45);
+  }
+  50% {
+    box-shadow: 0 3px 0 #77373d, 0 12px 28px rgba(233, 152, 161, 0.65), 0 0 0 14px rgba(233, 152, 161, 0);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Chapter scroll-reveal matching iloveanvi.netlify.app */
+.chapter {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chapter.in-view {
+  opacity: 1;
+  transform: none;
+}
+
+.polaroid,
+.scrap,
+.meeting-card {
+  animation: photo-in 0.8s both;
+  animation-delay: calc(var(--i, 1) * 0.04s);
+}
+
+.seal-wiggle {
+  animation: seal-wiggle 0.55s ease;
+}
+
+.seal-stamped {
+  animation: seal-stamp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.card-enter {
+  animation: card-flip-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.midnight-seal-ready {
+  animation: shimmer-glow 2.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .chapter {
+    opacity: 1;
+    transform: none;
+  }
+}

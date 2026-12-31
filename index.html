@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5eee5">
+  <title>Vaibhav &amp; Anvi — New Year Truth &amp; Dare · The Anvilicious Archive 02</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/deck.css">
+  <link rel="stylesheet" href="css/vault.css">
+  <link rel="stylesheet" href="css/rewind.css">
+</head>
+<body class="gate-open">
+  <!-- Fixed paper-grain texture overlay (verbatim from iloveanvi.netlify.app) -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Soft celebratory starlight canvas activated when midnight arrives -->
+  <canvas id="midnight-canvas" aria-hidden="true"></canvas>
+
+  <!-- EXACT LOADING SCREEN matching https://iloveanvi.netlify.app/ -->
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader-heart" aria-hidden="true">♥</div>
+    <p id="loader-copy">Finding our memories…</p>
+    <span>made with a truly unreasonable amount of love</span>
+  </div>
+
+  <!-- OPENING IDENTITY GATE: "Who are you, Vaibhav or Anvi?" -->
+  <section class="identity-gate" id="identity-gate" aria-label="Choose who you are">
+    <div class="gate-bg" aria-hidden="true">
+      <img
+        id="gate-bg-img"
+        src="https://iloveanvi.netlify.app/assets/photos/us-meeting/photo09.jpg"
+        alt=""
+        referrerpolicy="no-referrer"
+        onerror="this.onerror=null;this.src='assets/fallback-polaroid.svg';"
+      >
+    </div>
+    <div class="gate-wash" aria-hidden="true"></div>
+
+    <header class="gate-top">
+      <span class="monogram">A <span class="heart">♥</span> V</span>
+      <div class="gate-top-right">
+        <div class="mini-countdown-pill" id="gate-countdown-pill">
+          MIDNIGHT IN <strong id="gate-cd-short">--:--:--</strong>
+        </div>
+        <button class="sound-pill" type="button" data-sound-toggle aria-pressed="false">
+          <span>SOUND</span>
+          <span class="sound-track" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="gate-center">
+      <p class="gate-eyebrow" id="gate-eyebrow">31.12.2026 · NEW YEAR'S EVE · EDITION 02</p>
+      <h1 class="gate-title">Who are you, <em>Vaibhav</em> or <em>Anvi</em>?</h1>
+      <p class="gate-subtitle">
+        Pick your seat before the clock strikes twelve. Answer truths &amp; dares about each other — every word stays wax-sealed until the New Year begins.
+      </p>
+
+      <div class="identity-cards">
+        <button type="button" class="identity-card" id="pick-vaibhav" data-choose-person="vaibhav">
+          <div class="identity-card-top">
+            <span class="mini-wax" aria-hidden="true">V</span>
+            <span class="identity-status" id="gate-status-vaibhav">0 / 10 sealed</span>
+          </div>
+          <h2>Vaibhav</h2>
+          <p class="identity-desc">Answering truths &amp; dares about Anvi — her laugh, her chaos, and our 2026.</p>
+          <span class="identity-arrow">
+            <span>ENTER VAIBHAV'S PATH</span>
+            <span>↗</span>
+          </span>
+        </button>
+
+        <button type="button" class="identity-card" id="pick-anvi" data-choose-person="anvi">
+          <div class="identity-card-top">
+            <span class="mini-wax" aria-hidden="true">A</span>
+            <span class="identity-status" id="gate-status-anvi">0 / 10 sealed</span>
+          </div>
+          <h2>Anvi</h2>
+          <p class="identity-desc">Answering truths &amp; dares about Vaibhav — his warmth, his teasing, and our 2026.</p>
+          <span class="identity-arrow">
+            <span>ENTER ANVI'S PATH</span>
+            <span>↗</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <footer class="gate-footer">
+      <div class="gate-footnote">
+        NO SPOILERS ALLOWED · ANSWERS REVEAL AT 00:00:00
+      </div>
+      <div class="archive-stamp">
+        <small>THE ANVILICIOUS<br>ARCHIVE</small>
+        <strong>02</strong>
+      </div>
+    </footer>
+  </section>
+
+  <!-- PERSISTENT EDITORIAL TOP NAVIGATION -->
+  <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+    <div class="nav-left">
+      <a href="#top" class="monogram">A <span class="heart">♥</span> V</a>
+      <button type="button" class="identity-badge-btn" id="switch-person-btn" title="Switch between Vaibhav and Anvi">
+        <span id="nav-identity-label">VAIBHAV</span>
+        <span>↺ SWITCH</span>
+      </button>
+    </div>
+
+    <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-expanded="false">MENU</button>
+
+    <div class="nav-links" id="nav-links">
+      <a href="#truth-or-dare">TRUTH &amp; DARE</a>
+      <a href="#midnight-vault">MIDNIGHT VAULT</a>
+      <a href="#year-timeline">2026 REWIND</a>
+      <a href="#year-photos">PHOTOS ↗</a>
+      <button class="sound-pill" type="button" data-sound-toggle aria-pressed="false">
+        <span>SOUND</span>
+        <span class="sound-track" aria-hidden="true"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN EXPERIENCE -->
+  <main id="top" class="experience" aria-hidden="true">
+    <!-- SECTION 1: PERSONALIZED HERO + NEW YEAR COUNTDOWN -->
+    <section class="countdown-hero" id="countdown-hero">
+      <img
+        class="hero-photo"
+        id="hero-photo"
+        src="https://iloveanvi.netlify.app/assets/photos/us-meeting/photo09.jpg"
+        alt="Vaibhav and Anvi holding each other close"
+        referrerpolicy="no-referrer"
+        onerror="this.onerror=null;this.src='assets/fallback-polaroid.svg';"
+      >
+      <div class="hero-wash" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow" id="hero-eyebrow" style="color: var(--pink-soft);">VAIBHAV'S EDITION · 31.12.2026</p>
+          <h1 id="hero-headline">For <em>Anvi,</em><br>at midnight.</h1>
+          <p class="hero-sub" id="hero-subtitle">
+            Ten truths, dares, and quiet confessions about Anvi and our year together — sealed behind crimson wax until the very first second of 2027.
+          </p>
+          <div class="hero-actions">
+            <a href="#truth-or-dare" class="mono-btn on-dark-accent" id="hero-start-cta">OPEN MY DECK ↓</a>
+            <a href="#year-timeline" class="mono-btn on-dark">LOOK BACK AT 2026 ↓</a>
+          </div>
+        </div>
+
+        <aside class="countdown-panel" aria-label="Countdown to New Year's Midnight">
+          <div class="countdown-panel-header">
+            <span id="cd-target-label">COUNTDOWN TO 2027</span>
+            <span class="countdown-status-dot" id="cd-status-dot">VAULT LOCKED</span>
+          </div>
+
+          <div class="countdown-grid" role="timer" aria-live="off">
+            <div class="cd-cell">
+              <span class="cd-num" id="cd-days">00</span>
+              <span class="cd-lbl">DAYS</span>
+            </div>
+            <div class="cd-cell">
+              <span class="cd-num" id="cd-hours">00</span>
+              <span class="cd-lbl">HOURS</span>
+            </div>
+            <div class="cd-cell">
+              <span class="cd-num" id="cd-mins">00</span>
+              <span class="cd-lbl">MINS</span>
+            </div>
+            <div class="cd-cell">
+              <span class="cd-num" id="cd-secs">00</span>
+              <span class="cd-lbl">SECS</span>
+            </div>
+          </div>
+
+          <div class="countdown-meta">
+            <p id="cd-romantic-note">every answer unlocks the second the year turns ♥</p>
+            <small id="cd-date-caption">01.01.2027 · 00:00:00</small>
+          </div>
+
+          <div class="midnight-live-banner" id="midnight-live-banner">
+            <p id="midnight-banner-title">Happy New Year, Vaibhav &amp; Anvi ♥</p>
+            <a href="#midnight-vault" class="mono-btn on-dark-accent">BREAK THE MIDNIGHT SEALS ↓</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE TRUTH & DARE STATIONERY DECK -->
+    <section class="deck-section chapter" id="truth-or-dare">
+      <div class="container">
+        <div class="deck-header">
+          <div>
+            <p class="eyebrow" id="deck-eyebrow">CHAPTER ONE · VAIBHAV ANSWERING ABOUT ANVI</p>
+            <h2 class="display-h2" id="deck-heading">Truths &amp; <em>dares</em><br>about Anvi.</h2>
+            <p class="deck-header-sub" id="deck-subcopy">
+              Answer in any order — or draw a random card. Once you press the crimson wax seal, your answers lock away safely until midnight so nobody can peek.
+            </p>
+          </div>
+          <div class="deck-partner-banner" id="deck-partner-banner">
+            <span>Not Vaibhav?</span>
+            <button type="button" id="deck-switch-btn">Switch to Anvi's path ↗</button>
+          </div>
+        </div>
+
+        <div class="deck-controls">
+          <div class="deck-filters" role="tablist" aria-label="Filter Truth or Dare cards">
+            <button type="button" class="filter-pill active" data-deck-filter="all">ALL CARDS (10)</button>
+            <button type="button" class="filter-pill" data-deck-filter="truth">TRUTHS (7)</button>
+            <button type="button" class="filter-pill" data-deck-filter="dare">DARES (3)</button>
+          </div>
+
+          <div class="deck-actions-right">
+            <span class="deck-progress-label" id="deck-progress-label">0 OF 10 WRITTEN</span>
+            <button type="button" class="mono-btn" id="draw-random-btn">DRAW RANDOM CARD ✶</button>
+          </div>
+        </div>
+
+        <div class="card-index-strip" id="card-index-strip" aria-label="Card quick selector"></div>
+
+        <div class="deck-stage">
+          <!-- Featured Lined-Paper Prompt Card -->
+          <article class="prompt-sheet" id="prompt-sheet">
+            <div class="sheet-tape" aria-hidden="true"></div>
+            <div class="prompt-meta-bar">
+              <span class="prompt-badge truth" id="prompt-badge">TRUTH 01</span>
+              <span class="prompt-tag" id="prompt-tag">OUR YEAR · ABOUT ANVI</span>
+            </div>
+
+            <h3 class="prompt-question" id="prompt-question">Loading prompt…</h3>
+            <p class="prompt-nudge" id="prompt-nudge"></p>
+
+            <div class="answer-box-wrap" id="answer-box-wrap">
+              <label for="answer-textarea" class="eyebrow" id="answer-field-label" style="display:block;margin-bottom:8px;">YOUR ANSWER (STAYS HIDDEN UNTIL MIDNIGHT)</label>
+              <textarea
+                id="answer-textarea"
+                class="answer-textarea"
+                placeholder="Write honestly, warmly, or chaotically…"
+                rows="6"
+              ></textarea>
+            </div>
+
+            <div class="sealed-card-shield" id="sealed-card-shield" hidden>
+              <div class="shield-wax seal-stamped" id="shield-wax-letter">V</div>
+              <h4>Sealed inside your midnight envelope</h4>
+              <p id="shield-copy">
+                This answer is tucked behind crimson wax and hidden from curious eyes until 00:00:00 on January 1.
+              </p>
+              <a href="#midnight-vault" class="mono-btn">CHECK THE MIDNIGHT VAULT ↓</a>
+            </div>
+
+            <div class="prompt-sheet-footer">
+              <span class="draft-status" id="draft-status">WAITING FOR YOUR INK…</span>
+              <div class="card-nav-btns">
+                <button type="button" class="mono-btn" id="prev-card-btn">← PREVIOUS</button>
+                <button type="button" class="mono-btn primary" id="next-card-btn">SAVE &amp; NEXT →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right Sidebar: Wax-Seal Locking Ceremony -->
+          <aside class="seal-panel" id="seal-panel">
+            <div class="seal-panel-top">
+              <p class="eyebrow" id="seal-panel-eyebrow">VAIBHAV'S ENVELOPE</p>
+              <h3 id="seal-panel-title">Ready to seal your words?</h3>
+            </div>
+
+            <div class="seal-panel-stats">
+              <div class="seal-stat">
+                <strong id="stat-drafts">0</strong>
+                <span>IN DRAFT</span>
+              </div>
+              <div class="seal-stat">
+                <strong id="stat-sealed">0 / 10</strong>
+                <span>WAX-SEALED</span>
+              </div>
+            </div>
+
+            <button type="button" class="wax-ceremony-btn" id="seal-envelope-btn">
+              <span aria-hidden="true">♥</span>
+              <span id="seal-btn-text">PRESS WAX SEAL TO LOCK ANSWERS</span>
+            </button>
+
+            <p class="seal-panel-note" id="seal-panel-note">
+              once sealed, your answers disappear from this screen and stay hidden until midnight.
+            </p>
+
+            <div class="seal-panel-secondary">
+              <button type="button" class="mono-btn" id="handoff-partner-btn">HAND DEVICE TO ANVI →</button>
+              <button type="button" class="mono-btn" id="open-exchange-btn">SHARE / IMPORT SEALED CODE ↗</button>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Compact All-Cards Overview -->
+        <div class="all-prompts-drawer">
+          <div class="all-prompts-header">
+            <span id="all-prompts-heading">ALL 10 PROMPTS IN THIS DECK</span>
+            <span>CLICK ANY CARD TO JUMP</span>
+          </div>
+          <div class="mini-cards-grid" id="mini-cards-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: THE MIDNIGHT VAULT & REVEAL CEREMONY -->
+    <section class="vault-section section-rose chapter" id="midnight-vault">
+      <div class="container">
+        <div class="vault-header">
+          <p class="eyebrow" id="vault-eyebrow">CHAPTER TWO · THE MIDNIGHT VAULT</p>
+          <h2 class="display-h2" id="vault-heading">Sealed until <em>twelve.</em></h2>
+          <p id="vault-subcopy">
+            Both kraft envelopes rest right here — locked behind crimson wax until the clock strikes 00:00:00 and the New Year begins.
+          </p>
+        </div>
+
+        <!-- LOCKED STATE (Before Midnight) -->
+        <div id="vault-locked-view">
+          <div class="vault-envelopes">
+            <div class="kraft-envelope-card">
+              <div class="envelope-shell" id="env-shell-vaibhav">
+                <div class="env-bottom-fold"></div>
+                <div class="env-top-flap"></div>
+                <button type="button" class="wax-seal-btn" id="vault-seal-vaibhav" aria-label="Vaibhav's sealed envelope">V</button>
+              </div>
+              <div class="envelope-caption">
+                <h3>Vaibhav's Envelope</h3>
+                <p class="env-status-line" id="vault-status-vaibhav">WAITING FOR VAIBHAV</p>
+                <p class="env-hand-hint" id="vault-hint-vaibhav">truths &amp; dares written for Anvi</p>
+              </div>
+            </div>
+
+            <div class="kraft-envelope-card">
+              <div class="envelope-shell" id="env-shell-anvi">
+                <div class="env-bottom-fold"></div>
+                <div class="env-top-flap"></div>
+                <button type="button" class="wax-seal-btn" id="vault-seal-anvi" aria-label="Anvi's sealed envelope">A</button>
+              </div>
+              <div class="envelope-caption">
+                <h3>Anvi's Envelope</h3>
+                <p class="env-status-line" id="vault-status-anvi">WAITING FOR ANVI</p>
+                <p class="env-hand-hint" id="vault-hint-anvi">truths &amp; dares written for Vaibhav</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="vault-lock-note">
+            <p id="vault-countdown-line">THE SEALS BREAK AUTOMATICALLY AT MIDNIGHT · --:--:-- REMAINING</p>
+            <div class="vault-lock-actions">
+              <button type="button" class="mono-btn on-dark" id="vault-exchange-btn">USING TWO DEVICES? EXCHANGE SEALED CODES ↗</button>
+              <a href="#truth-or-dare" class="mono-btn on-dark">RETURN TO MY DECK ↑</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- UNLOCKED CEREMONY GATE (Midnight Reached, Before Tapping Seal) -->
+        <div class="midnight-unlock-gate" id="midnight-unlock-gate" hidden>
+          <p class="eyebrow">01.01.2027 · 00:00:00 · HAPPY NEW YEAR</p>
+          <h3>The clock struck twelve.</h3>
+          <p>
+            Every secret, confession, favourite memory, and 2027 dare is finally ready. Tap the crimson seal together to open both envelopes.
+          </p>
+          <button type="button" class="break-seal-btn midnight-seal-ready" id="break-midnight-seal-btn">
+            A + V
+          </button>
+          <span class="break-seal-hint">TAP THE WAX SEAL TO REVEAL BOTH ENVELOPES ♥</span>
+        </div>
+
+        <!-- REVEALED KEEPSAKE BOOKLET (After Midnight Seal is Broken) -->
+        <div class="keepsake-booklet" id="keepsake-booklet" hidden>
+          <div class="booklet-header">
+            <div>
+              <p class="eyebrow">THE ANVILICIOUS ARCHIVE 02 · MIDNIGHT REVEAL</p>
+              <h3>Vaibhav &amp; <em>Anvi</em>, 2027.</h3>
+            </div>
+            <div class="booklet-actions">
+              <button type="button" class="mono-btn" id="download-keepsake-btn">DOWNLOAD KEEPSAKE ↗</button>
+              <button type="button" class="mono-btn primary" id="print-keepsake-btn">PRINT / SAVE PDF</button>
+            </div>
+          </div>
+
+          <div class="reveal-pairs" id="reveal-pairs"></div>
+
+          <!-- 2027 Marriage Contract Amendment (Auto-populated from Dare 01!) -->
+          <div class="contract-amendment" id="contract-amendment">
+            <div class="amendment-bar">
+              <span>OFFICIAL AMENDMENT · 2027</span>
+              <span>love, actually</span>
+              <span>THE MARRIAGE CONTRACT</span>
+            </div>
+            <h4>New Year Clauses Added at Midnight</h4>
+            <p style="margin:0;color:var(--ink-soft);">
+              By mutual New Year's Eve dare, the following clauses are hereby appended to The Marriage Contract effective 00:00:00, January 1:
+            </p>
+            <ol class="amendment-clauses" id="amendment-clauses"></ol>
+            <div class="amendment-signatures">
+              <div class="sig-block">
+                <strong>Vaibhav</strong>
+                <span>SIGNED AT MIDNIGHT</span>
+              </div>
+              <div class="contract-seal" aria-hidden="true">A + V</div>
+              <div class="sig-block">
+                <strong>Anvi</strong>
+                <span>SIGNED AT MIDNIGHT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: 2026 YEAR IN REVIEW — CHAPTER I: TIMELINE -->
+    <section class="timeline-section rewind-band chapter" id="year-timeline">
+      <div class="container">
+        <div class="timeline-grid">
+          <div class="timeline-intro">
+            <p class="eyebrow">CHAPTER THREE · 2026 YEAR IN REVIEW</p>
+            <h2 class="display-h2">The year<br>we made <em>ours.</em></h2>
+            <p class="lead">
+              Before midnight turns the page, here is the small, golden archive of how 2026 carried us from late-night phone screens to finally holding each other in October.
+            </p>
+            <div class="blob-sticker">2026 · our kind of beautiful mess ✶</div>
+
+            <div class="year-stats">
+              <div class="year-stat">
+                <strong>365</strong>
+                <span>days of choosing each other</span>
+              </div>
+              <div class="year-stat">
+                <strong>∞</strong>
+                <span>five-minute calls that lasted hours</span>
+              </div>
+              <div class="year-stat">
+                <strong>17.10</strong>
+                <span>the day we finally met</span>
+              </div>
+              <div class="year-stat">
+                <strong>02</strong>
+                <span>editions of our archive</span>
+              </div>
+            </div>
+          </div>
+
+          <ol class="timeline-list" id="timeline-list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4B: 2026 SCRAPBOOK PAGES -->
+    <section class="scrapbook-section rewind-band chapter" id="year-scrapbook">
+      <div class="container">
+        <div class="scrapbook-layout">
+          <div class="scrapbook-copy">
+            <p class="eyebrow">CHAPTER FOUR · SCRAPBOOK</p>
+            <h2 class="display-h2">A few pages<br>from <em>2026.</em></h2>
+            <p class="hand-sub">
+              Not curated. Not perfect. Exactly why this whole year felt like a movie worth rewatching.
+            </p>
+          </div>
+
+          <div class="scrap-paper">
+            <div class="tape tape-one" aria-hidden="true"></div>
+            <div class="tape tape-two" aria-hidden="true"></div>
+            <div class="scrap-collage" id="scrap-collage"></div>
+            <p class="scrap-doodle">still my favourite story →</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4C: 2026 POLAROID MEMORY WALL + UPLOAD YOUR OWN -->
+    <section class="polaroid-wall-section rewind-band chapter" id="year-photos">
+      <div class="container">
+        <div class="wall-header">
+          <div>
+            <p class="eyebrow">THE 2026 PHOTO ARCHIVE</p>
+            <h2 class="display-h2">Moments we<br>kept <em>warm.</em></h2>
+          </div>
+          <button type="button" class="mono-btn primary" id="open-pin-photo-btn">+ PIN A 2026 PHOTO</button>
+        </div>
+
+        <div class="wall-controls">
+          <div class="wall-filters" role="tablist" aria-label="Filter 2026 photos">
+            <button type="button" class="filter-pill active" data-photo-filter="all">ALL MEMORIES</button>
+            <button type="button" class="filter-pill" data-photo-filter="meeting">OCTOBER 17 · FIRST MEETING</button>
+            <button type="button" class="filter-pill" data-photo-filter="chaos">CERTIFIED CHAOS</button>
+            <button type="button" class="filter-pill" data-photo-filter="portraits">GOLDEN MOMENTS</button>
+            <button type="button" class="filter-pill" data-photo-filter="custom">ADDED BY US</button>
+          </div>
+          <span class="eyebrow" id="wall-count-label" style="margin:0;">CLICK ANY POLAROID TO EXPAND ↗</span>
+        </div>
+
+        <div class="polaroid-grid" id="polaroid-grid"></div>
+        <p class="wall-margin-note">warning: extremely cute 2026 evidence ♥</p>
+      </div>
+    </section>
+
+    <!-- SECTION 4D: LATE-NIGHT LITTLE UNIVERSE (macOS Call Window Rewind) -->
+    <section class="calls-section section-dark rewind-band chapter" id="year-calls">
+      <div class="container">
+        <div class="calls-layout">
+          <div class="calls-copy">
+            <p class="eyebrow">CHAPTER FIVE · LATE-NIGHT ARCHIVE</p>
+            <h2 class="display-h2">Our late-night<br>little <em>universe.</em></h2>
+            <p>
+              Before we could sit beside each other, a screen and a sleepy smile were our whole evening. Here is a quick rewind through the calls that carried 2026.
+            </p>
+            <div class="call-controls">
+              <button type="button" class="mono-btn on-dark" id="call-prev-btn">← PREV</button>
+              <button type="button" class="mono-btn on-dark-accent" id="call-play-btn">PAUSE REWIND</button>
+              <button type="button" class="mono-btn on-dark" id="call-next-btn">NEXT →</button>
+            </div>
+          </div>
+
+          <div class="macos-window">
+            <div class="macos-bar">
+              <div class="macos-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="macos-title">anvi &amp; vaibhav • 2026 video call</span>
+              <span class="macos-timer">01:∞:00</span>
+            </div>
+            <div class="call-stage">
+              <img
+                id="call-stage-img"
+                src="https://iloveanvi.netlify.app/assets/photos/s2-Screenshot_20260708_235939_Snapchat.jpg"
+                alt="Late-night video call memory"
+                referrerpolicy="no-referrer"
+                onerror="this.onerror=null;this.src='assets/fallback-polaroid.svg';"
+              >
+            </div>
+            <div class="call-stage-footer">
+              <span id="call-counter">FRAME 01 / 08</span>
+              <span class="call-caption-hand" id="call-caption">five minutes turned into midnight</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4E: SEVEN THINGS 2026 GAVE US (Tilted Reason-Stack Cards) -->
+    <section class="highlights-section rewind-band chapter" id="year-highlights">
+      <div class="container">
+        <div class="highlights-layout">
+          <div>
+            <p class="eyebrow">SEVEN LITTLE REMINDERS</p>
+            <h2 class="display-h2">What 2026<br>gave <em>us.</em></h2>
+            <p class="hand-note" style="margin-top:18px;font-size:1.55rem;">
+              every single one of these is coming with us into 2027.
+            </p>
+          </div>
+          <div class="reason-stack" id="highlights-stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SECRET HEART FINALE -->
+    <section class="secret-section chapter" id="secret-finale">
+      <button type="button" class="secret-heart-btn" id="secret-heart-btn" aria-label="Open one last New Year note">♥</button>
+      <p>there is always one more thing</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <img
+        class="footer-bg"
+        src="https://iloveanvi.netlify.app/assets/photos/s1-Snapchat-2068506676.jpg"
+        alt=""
+        referrerpolicy="no-referrer"
+        onerror="this.onerror=null;this.src='assets/fallback-polaroid.svg';"
+      >
+      <div class="footer-inner">
+        <p class="eyebrow">THE ANVILICIOUS ARCHIVE 02 · NEW YEAR'S EVE</p>
+        <h2>For Vaibhav and Anvi, until we marry</h2>
+        <div class="footer-infinity" aria-hidden="true">∞</div>
+        <p>and every midnight after, with all our love.</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- SECRET FULL-SCREEN OVERLAY -->
+  <div class="secret-overlay" id="secret-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <h2>here's to 2027 — and every midnight after.</h2>
+    <p>still choosing each other, in every single chapter.</p>
+    <div>
+      <button type="button" class="mono-btn on-dark" id="secret-close-btn">CLOSE ×</button>
+    </div>
+  </div>
+
+  <!-- NATIVE DIALOG 1: PHOTO MEMORY LIGHTBOX -->
+  <dialog class="memory-lightbox" id="memory-lightbox">
+    <div class="lightbox-frame">
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="assets/fallback-polaroid.svg" alt="" referrerpolicy="no-referrer">
+      </div>
+      <div class="lightbox-bar">
+        <div class="lightbox-caption-group">
+          <span id="lightbox-meta">01 · OCTOBER 17, 2026</span>
+          <strong id="lightbox-caption">Caption</strong>
+        </div>
+        <div class="lightbox-nav">
+          <button type="button" class="mono-btn" id="lightbox-prev">← PREV</button>
+          <button type="button" class="mono-btn" id="lightbox-next">NEXT →</button>
+          <button type="button" class="mono-btn primary" id="lightbox-close">CLOSE ×</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- NATIVE DIALOG 2: PIN A 2026 PHOTO -->
+  <dialog class="editorial-dialog" id="pin-photo-dialog">
+    <form class="dialog-card" id="pin-photo-form" method="dialog">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow" style="margin-bottom:6px;">ADD TO OUR 2026 WALL</p>
+          <h3>Pin a fresh polaroid</h3>
+        </div>
+        <button type="button" class="dialog-close-btn" data-close-dialog="pin-photo-dialog">CLOSE ×</button>
+      </div>
+
+      <div class="dialog-field">
+        <label for="pin-file-input">CHOOSE A PHOTO FROM YOUR DEVICE</label>
+        <input class="dialog-input" type="file" id="pin-file-input" accept="image/*" required>
+      </div>
+
+      <div class="dialog-field">
+        <label for="pin-caption-input">HANDWRITTEN POLAROID CAPTION</label>
+        <input class="dialog-input" type="text" id="pin-caption-input" placeholder="e.g. our last selfie of 2026 ♥" maxlength="80" required>
+      </div>
+
+      <div class="dialog-field">
+        <label for="pin-date-input">DATE OR MOMENT TAG</label>
+        <input class="dialog-input" type="text" id="pin-date-input" placeholder="e.g. Dec 31, 2026" value="Dec 2026" maxlength="32">
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="mono-btn" data-close-dialog="pin-photo-dialog">CANCEL</button>
+        <button type="submit" class="mono-btn primary">PIN TO POLAROID WALL ♥</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- NATIVE DIALOG 3: CROSS-DEVICE SEALED ENVELOPE EXCHANGE -->
+  <dialog class="editorial-dialog" id="exchange-dialog">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow" style="margin-bottom:6px;">PLAYING ON TWO DEVICES?</p>
+          <h3>Exchange sealed envelopes</h3>
+        </div>
+        <button type="button" class="dialog-close-btn" data-close-dialog="exchange-dialog">CLOSE ×</button>
+      </div>
+
+      <p style="margin:0 0 18px;font-size:0.93rem;color:var(--ink-soft);">
+        Your sealed code is encoded so your partner still <strong>cannot read your answers before midnight</strong>. Copy your code (or link) to send to them, and paste theirs below!
+      </p>
+
+      <div class="dialog-field">
+        <label id="export-code-label" for="export-code-box">YOUR SEALED ENVELOPE CODE</label>
+        <textarea class="dialog-textarea" id="export-code-box" readonly placeholder="Seal at least one answer first to generate your locked code…"></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+          <button type="button" class="mono-btn" id="copy-code-btn">COPY SEALED CODE</button>
+          <button type="button" class="mono-btn primary" id="copy-link-btn">COPY SHAREABLE LINK ↗</button>
+        </div>
+      </div>
+
+      <hr style="border:0;border-top:1px dashed var(--line);margin:20px 0;">
+
+      <div class="dialog-field" style="margin-bottom:0;">
+        <label for="import-code-box">PASTE YOUR PARTNER'S SEALED CODE</label>
+        <textarea class="dialog-textarea" id="import-code-box" placeholder="Paste VAIBHAV-SEALED::... or ANVI-SEALED::... here"></textarea>
+        <div class="dialog-actions">
+          <button type="button" class="mono-btn primary" id="import-code-btn">LOCK INTO MIDNIGHT VAULT ♥</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- LIVE TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- MODULAR SCRIPTS -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/countdown.js"></script>
+  <script src="js/deck.js"></script>
+  <script src="js/vault.js"></script>
+  <script src="js/rewind.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

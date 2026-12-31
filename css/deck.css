@@ -1,0 +1,542 @@
+/* ==========================================================================
+   Truth & Dare Stationery Deck (#truth-or-dare)
+   Echoes the lined legal/contract paper & kraft-envelope wax seal craft
+   ========================================================================== */
+
+.deck-section {
+  background: var(--paper);
+  padding: clamp(72px, 9vw, 124px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.deck-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.deck-header-sub {
+  max-width: 440px;
+  color: var(--ink-soft);
+  margin: 12px 0 0;
+}
+
+.deck-partner-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #fffaf0;
+  border: 1px solid var(--line);
+  font: 10px/1.4 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+
+.deck-partner-banner button {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: underline;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.deck-partner-banner button:hover {
+  color: var(--wine);
+}
+
+/* Controls bar */
+.deck-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.deck-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  background: #fffaf2;
+  font: 10px/1 var(--mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-pill:hover {
+  border-color: var(--wine);
+  color: var(--wine);
+}
+
+.filter-pill.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.deck-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.deck-progress-label {
+  font: 10px/1 var(--mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+
+/* Numbered Wax-Dot Strip */
+.card-index-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.index-dot {
+  position: relative;
+  min-width: 44px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  background: #fffaf2;
+  font: 10px/1 var(--mono);
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+}
+
+.index-dot:hover {
+  border-color: var(--wine);
+  transform: translateY(-2px);
+}
+
+.index-dot.active {
+  background: var(--ink);
+  color: #fffaf0;
+  border-color: var(--ink);
+}
+
+.index-dot.answered {
+  border-color: var(--rose);
+  background: #f8ebe6;
+  color: var(--wine);
+}
+
+.index-dot.answered.active {
+  background: var(--wine);
+  color: #fffaf0;
+}
+
+.index-dot.sealed {
+  background: #a74c51;
+  border-color: #a74c51;
+  color: #fff6ed;
+}
+
+.index-dot .dot-kind {
+  font-size: 8px;
+  opacity: 0.72;
+}
+
+/* Main Active Stationery Prompt Card (lined contract paper style) */
+.deck-stage {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: clamp(24px, 3.6vw, 44px);
+  align-items: start;
+}
+
+.prompt-sheet {
+  position: relative;
+  padding: clamp(28px, 4.5vw, 52px);
+  background: #f7f0e4;
+  box-shadow: 10px 12px 0 #a99382, 0 24px 32px rgba(94, 73, 57, 0.22);
+  background-image: linear-gradient(#ede4d6 1px, transparent 1px);
+  background-size: 100% 28px;
+  transform: rotate(-0.35deg);
+  border: 1px solid rgba(116, 63, 71, 0.14);
+}
+
+.prompt-sheet .sheet-tape {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 112px;
+  height: 28px;
+  background: rgba(217, 186, 183, 0.72);
+  pointer-events: none;
+}
+
+.prompt-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(61, 43, 39, 0.18);
+  margin-bottom: 22px;
+}
+
+.prompt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  font: 10px/1 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.prompt-badge.truth {
+  background: var(--wine);
+  color: #fffaf0;
+}
+
+.prompt-badge.dare {
+  background: #292321;
+  color: #e998a1;
+}
+
+.prompt-tag {
+  font: 10px/1 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.prompt-question {
+  font-size: clamp(1.65rem, 3vw, 2.55rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.prompt-question em {
+  font-style: italic;
+  color: var(--wine);
+}
+
+.prompt-nudge {
+  margin: 0 0 22px;
+  font: 1.42rem/1.25 var(--hand);
+  color: var(--wine);
+}
+
+.answer-box-wrap {
+  position: relative;
+}
+
+.answer-textarea {
+  width: 100%;
+  min-height: 196px;
+  padding: 14px 18px;
+  border: 1px solid rgba(116, 63, 71, 0.28);
+  background: rgba(255, 250, 240, 0.85);
+  color: var(--ink);
+  font: 1.03rem/28px var(--sans);
+  resize: vertical;
+  background-image: linear-gradient(rgba(116, 63, 71, 0.1) 1px, transparent 1px);
+  background-size: 100% 28px;
+  background-position: 0 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.answer-textarea:focus {
+  outline: none;
+  border-color: var(--wine);
+  box-shadow: 0 0 0 3px rgba(116, 63, 71, 0.12);
+}
+
+.answer-textarea::placeholder {
+  color: rgba(91, 77, 73, 0.56);
+  font-style: italic;
+}
+
+/* Sealed Card Lockout View (protects answers from peeking on shared devices!) */
+.sealed-card-shield {
+  padding: 28px 24px;
+  background: #f0e3d4;
+  border: 1px dashed rgba(116, 63, 71, 0.4);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.sealed-card-shield .shield-wax {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #c85c62, #a74c51 60%, #83343a 100%);
+  color: #f5d6bd;
+  font: 1.55rem/1 var(--serif);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 0 #77373d, 0 8px 16px rgba(94, 49, 52, 0.35);
+}
+
+.sealed-card-shield h4 {
+  margin: 4px 0 0;
+  font: 1.35rem/1.2 var(--serif);
+  color: var(--ink);
+}
+
+.sealed-card-shield p {
+  margin: 0;
+  max-width: 390px;
+  font: 0.92rem/1.5 var(--sans);
+  color: var(--ink-soft);
+}
+
+.prompt-sheet-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(61, 43, 39, 0.16);
+}
+
+.draft-status {
+  font: 10px/1.3 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.draft-status.saved {
+  color: var(--wine);
+}
+
+.card-nav-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Right Side: Seal Envelope Ceremony Card */
+.seal-panel {
+  background: #e7c9af;
+  padding: 26px 24px 28px;
+  box-shadow: 0 18px 34px rgba(88, 59, 59, 0.22);
+  border: 1px solid rgba(116, 63, 71, 0.16);
+  position: relative;
+}
+
+.seal-panel-top {
+  text-align: center;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed rgba(94, 59, 44, 0.28);
+}
+
+.seal-panel-top .eyebrow {
+  margin-bottom: 8px;
+}
+
+.seal-panel-top h3 {
+  font-size: 1.7rem;
+  line-height: 1.08;
+  color: var(--ink);
+}
+
+.seal-panel-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.seal-stat {
+  background: rgba(255, 250, 240, 0.72);
+  padding: 12px 10px;
+  text-align: center;
+  border: 1px solid rgba(116, 63, 71, 0.15);
+}
+
+.seal-stat strong {
+  display: block;
+  font: 1.8rem/1 var(--serif);
+  color: var(--wine);
+}
+
+.seal-stat span {
+  display: block;
+  margin-top: 4px;
+  font: 9px/1.2 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.wax-ceremony-btn {
+  width: 100%;
+  padding: 16px 16px;
+  border: 0;
+  background: #a74c51;
+  color: #fff6ed;
+  font: 11px/1.3 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 0 #77373d, 0 10px 20px rgba(94, 49, 52, 0.34);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.wax-ceremony-btn:hover:not(:disabled) {
+  background: #8f3c41;
+  transform: translateY(-2px);
+}
+
+.wax-ceremony-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.seal-panel-note {
+  margin: 14px 0 0;
+  font: 1.24rem/1.25 var(--hand);
+  color: #5b3b34;
+  text-align: center;
+}
+
+.seal-panel-secondary {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(94, 59, 44, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.seal-panel-secondary .mono-btn {
+  width: 100%;
+  background: rgba(255, 250, 240, 0.72);
+}
+
+.seal-panel-secondary .mono-btn:hover {
+  background: var(--ink);
+}
+
+/* Compact Overview Grid of all 10 Cards below */
+.all-prompts-drawer {
+  margin-top: 44px;
+}
+
+.all-prompts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.all-prompts-header span {
+  font: 10px/1 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.mini-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.mini-prompt-card {
+  text-align: left;
+  padding: 15px 16px;
+  background: #fffaf2;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mini-prompt-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--wine);
+  box-shadow: 0 8px 18px rgba(117, 77, 75, 0.14);
+}
+
+.mini-prompt-card.active {
+  border-color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.mini-prompt-card.is-sealed {
+  background: #f5ebe4;
+  border-color: rgba(167, 76, 81, 0.38);
+}
+
+.mini-prompt-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 9px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+
+.mini-prompt-title {
+  font: 0.96rem/1.32 var(--serif);
+  color: var(--ink);
+}
+
+.mini-prompt-state {
+  margin-top: auto;
+  font: 9px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.mini-prompt-card.is-sealed .mini-prompt-state {
+  color: #a74c51;
+}
+
+@media (max-width: 920px) {
+  .deck-stage {
+    grid-template-columns: 1fr;
+  }
+  .prompt-sheet {
+    transform: none;
+  }
+}
